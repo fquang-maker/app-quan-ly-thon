@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>App quản lý thôn Đại Đại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4ec; --card:#ffffff; --ink:#17251a; --muted:#5b6d5e; --line:#d8e4d6;
+  --green:#166534; --green2:#15803d; --green-soft:#dcf2e2; --amber:#b45309; --amber-soft:#fef3c7;
+  --red:#b91c1c; --red-soft:#fee2e2; --blue:#1d4ed8; --blue-soft:#dbeafe;
+  --shadow:0 2px 10px rgba(20,60,30,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101711; --card:#1b261d; --ink:#eef5ee; --muted:#a9bdaa; --line:#314534;
+    --green:#4ade80; --green2:#22c55e; --green-soft:#1e3a28; --amber:#fbbf24; --amber-soft:#3a2f12;
+    --red:#f87171; --red-soft:#3d1d1d; --blue:#93c5fd; --blue-soft:#1e2c47; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.25}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+
+/* Header */
+header.top{background:#14532d;color:#fff;padding:20px 0 18px}
+header.top .wrap{padding-bottom:0}
+.village{font-size:.95rem;opacity:.88;font-weight:600}
+header.top h1{font-size:1.9rem;font-weight:800;margin:2px 0 4px}
+.head-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;
+  font-size:.92rem;font-weight:600;min-height:36px}
+.pill.warn{background:#f59e0b;border-color:#f59e0b;color:#451a03;font-weight:800}
+
+/* Tabs */
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0 8px}
+nav.tabs .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:760px){nav.tabs .grid{grid-template-columns:repeat(6,1fr)}}
+.tab{min-height:52px;border:2px solid var(--line);background:var(--card);border-radius:14px;
+  font-weight:700;font-size:1rem;padding:8px 4px;color:var(--ink)}
+.tab.on{background:var(--green2);border-color:var(--green2);color:#fff}
+@media (prefers-color-scheme: dark){.tab.on{color:#0b1a0f}}
+
+/* Cards & stats */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card h2{font-size:1.25rem;margin-bottom:10px}
+.card h3{font-size:1.08rem;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;box-shadow:var(--shadow)}
+.stat .num{font-size:1.68rem;font-weight:800;color:var(--green);line-height:1.15;letter-spacing:-.4px;white-space:nowrap}
+.stat .lbl{font-weight:700;margin-top:2px}
+.stat .sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+
+/* Buttons & forms */
+.btn{min-height:50px;border-radius:14px;border:2px solid var(--green2);background:var(--green2);
+  color:#fff;font-weight:800;padding:10px 18px;font-size:1rem}
+@media (prefers-color-scheme: dark){.btn{color:#0b1a0f}}
+.btn.ghost{background:var(--card);color:var(--green);border-color:var(--line)}
+.btn.amber{background:#d97706;border-color:#d97706;color:#fff}
+.btn.red{background:var(--card);color:var(--red);border-color:var(--line)}
+.btn.sm{min-height:44px;padding:7px 13px;font-size:.95rem;border-radius:12px}
+.btn.block{width:100%}
+label.f{display:block;font-weight:700;margin:12px 0 6px}
+input.in,select.in,textarea.in{width:100%;min-height:52px;border:2px solid var(--line);
+  border-radius:14px;background:var(--card);padding:10px 14px;font-size:1.02rem}
+textarea.in{min-height:84px;resize:vertical}
+input.in:focus,select.in:focus,textarea.in:focus{outline:3px solid var(--green-soft);border-color:var(--green2)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap}
+.searchbar .grow{flex:1 1 200px}
+.searchbar select{flex:1 1 150px;width:auto}
+
+/* Lists */
+.item{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:var(--card)}
+button.item{width:100%;text-align:left}
+.item .title{font-weight:800;font-size:1.08rem}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:700;
+  background:var(--green-soft);color:var(--green);margin:2px 4px 2px 0}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+.tag.grey{background:var(--bg);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.88rem}
+.money{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.money.in{color:var(--green)} .money.out{color:var(--red)}
+.bar{height:16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--green2)}
+.bar-row{display:grid;grid-template-columns:118px 1fr 64px;gap:10px;align-items:center;margin:9px 0}
+.bar-row .n{text-align:right;font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-weight:600}
+.event{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border-bottom:0}
+.event .date{flex:0 0 62px;text-align:center;background:var(--green-soft);color:var(--green);
+  border-radius:14px;padding:8px 2px;font-weight:800;line-height:1.2}
+.event .date b{font-size:1.35rem;display:block}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.quick{grid-template-columns:repeat(4,1fr)}}
+.quick button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);
+  font-weight:800;font-size:1rem;padding:10px;color:var(--green)}
+.checkline{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);min-height:52px}
+.checkline input{width:26px;height:26px;flex:0 0 auto;accent-color:var(--green2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#14532d;color:#fff;font-weight:700;border-radius:14px;padding:13px 20px;z-index:90;
+  box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(10,25,14,.55);z-index:60;display:flex;
+  align-items:flex-end;justify-content:center}
+@media(min-width:700px){.overlay{align-items:center;padding:20px}}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:92dvh;overflow:auto;
+  border-radius:22px 22px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:700px){.sheet{border-radius:22px}}
+.sheet h2{font-size:1.35rem}
+
+/* Giấy mời */
+.invite{background:#fff;color:#111;border:1px solid #ccc;border-radius:6px;
+  padding:26px 24px;margin:14px 0;font-family:"Times New Roman",Times,serif;font-size:1.05rem;line-height:1.55}
+.invite .qh{text-align:center;font-weight:700;text-transform:uppercase}
+.invite .dl{text-align:center;font-weight:700}
+.invite .rule{width:180px;height:1px;background:#111;margin:6px auto 14px}
+.invite .org{font-size:.95rem}
+.invite h3{text-align:center;font-size:1.45rem;text-transform:uppercase;margin:14px 0 10px;font-family:inherit}
+.invite .sign{text-align:right;margin-top:18px}
+.invite .sign .name{font-weight:700;margin-top:56px}
+.printbar{display:none}
+body.printing .printbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+body.printing header.top,body.printing nav.tabs,body.printing .noprint{display:none!important}
+@media print{
+  body{background:#fff;padding:0}
+  header.top,nav.tabs,.noprint,.printbar,.toast,.overlay{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;box-shadow:none;padding:0;margin:0}
+  .invite{border:0;border-radius:0;margin:0;padding:18mm 16mm;page-break-after:always}
+  .invite:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="village">Xã Đại Khái · Thành phố Đại Trà</div>
+    <h1>Thôn Đại Đại</h1>
+    <div class="head-row">
+      <span class="pill">Trưởng thôn: <b>Tống Giang</b></span>
+      <span class="pill" id="headCount">300 hộ · 1.000 nhân khẩu</span>
+      <span class="pill warn">Dữ liệu giả lập</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="Mục chính">
+    <div class="grid" id="tabGrid"></div>
+  </nav>
+  <main id="app"></main>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+"use strict";
+/* ============ Dữ liệu giả lập: 300 hộ, đúng 1.000 nhân khẩu ============ */
+var XOMS = ["Xóm Chợ","Xóm Đình","Xóm Chùa","Xóm Bến","Xóm Cầu","Xóm Đồng"];
+var STREETS = {"Xóm Chợ":"Đường Chợ Đại","Xóm Đình":"Đường Đình Làng","Xóm Chùa":"Đường Chùa Phúc",
+  "Xóm Bến":"Đường Bến Sông","Xóm Cầu":"Đường Cầu Đá","Xóm Đồng":"Đường Đồng Xanh"};
+var POLICIES = ["Hộ nghèo","Hộ cận nghèo","Gia đình chính sách"];
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rng = mulberry32(20261230);
+function ri(min,max){return min+Math.floor(rng()*(max-min+1))}
+function pick(arr){return arr[Math.floor(rng()*arr.length)]}
+
+var SURNAMES=["Nguyễn","Nguyễn","Nguyễn","Trần","Trần","Lê","Lê","Phạm","Hoàng","Huỳnh","Phan","Vũ","Đặng","Bùi","Đỗ","Hồ","Ngô","Dương","Lý","Trịnh","Đinh","Tống"];
+var MID_M=["Văn","Văn","Văn","Hữu","Đức","Quang","Minh","Thanh","Công","Xuân","Đình","Ngọc","Trọng","Anh"];
+var MID_F=["Thị","Thị","Thị","Thị","Thu","Ngọc","Thanh","Kim","Phương","Mỹ","Hồng","Lan","Tuyết","Diệu"];
+var GIVEN_M=["An","Bình","Cường","Dũng","Đạt","Giang","Hải","Hùng","Huy","Khang","Khải","Lâm","Long","Minh","Nam","Phong","Phúc","Quân","Quang","Sơn","Tài","Thắng","Thành","Thịnh","Tiến","Toàn","Tuấn","Tùng","Việt","Vinh","Xuân","Đức","Hiếu","Kiên","Lộc","Nghĩa","Phát","Thọ","Trung","Trường"];
+var GIVEN_F=["An","Anh","Chi","Diễm","Dung","Giang","Hà","Hạnh","Hiền","Hoa","Hồng","Huệ","Hương","Lan","Lệ","Linh","Loan","Mai","Ngọc","Nhung","Oanh","Phương","Quyên","Sen","Thảo","Thoa","Thu","Thúy","Tiên","Trang","Trinh","Tuyết","Vân","Xuân","Yến","Đào","Hằng","Liên","Nga","Tâm"];
+
+function makeName(gender, surname){
+  var s = surname || pick(SURNAMES);
+  return gender==="Nam" ? s+" "+pick(MID_M)+" "+pick(GIVEN_M)
+                        : s+" "+pick(MID_F)+" "+pick(GIVEN_F);
+}
+function person(name,birth,gender,relation){
+  var p={id:"P"+Math.floor(rng()*1e9).toString(36)+ri(10,99),name:name,birth:birth,
+    gender:gender,relation:relation,policy:"",status:"Đang ở"};
+  var age=2026-birth;
+  if(age>=80) p.policy="Người cao tuổi";
+  else if(rng()<0.015) p.policy="Khuyết tật";
+  else if(gender==="Nam"&&age>=62&&rng()<0.06) p.policy="Người có công";
+  return p;
+}
+
+function seedState(){
+  rng = mulberry32(20261230);
+  /* Cỡ hộ: cộng đúng 1.000 */
+  var sizes=[], i;
+  for(i=0;i<300;i++){ var r=rng();
+    sizes.push(r<0.05?1:r<0.22?2:r<0.55?3:r<0.82?4:r<0.95?5:6); }
+  var sum=sizes.reduce(function(a,b){return a+b},0), guard=0;
+  while(sum!==1000&&guard++<10000){
+    var idx=ri(0,299);
+    if(sum<1000&&sizes[idx]<6){sizes[idx]++;sum++}
+    else if(sum>1000&&sizes[idx]>1){sizes[idx]--;sum--}
+  }
+  /* Diện chính sách: 18 nghèo + 15 cận nghèo + 12 chính sách = 45 hộ */
+  var order=[]; for(i=0;i<300;i++)order.push(i);
+  for(i=order.length-1;i>0;i--){var j=ri(0,i),t=order[i];order[i]=order[j];order[j]=t}
+  var policyOf={};
+  order.slice(0,18).forEach(function(k){policyOf[k]="Hộ nghèo"});
+  order.slice(18,33).forEach(function(k){policyOf[k]="Hộ cận nghèo"});
+  order.slice(33,45).forEach(function(k){policyOf[k]="Gia đình chính sách"});
+
+  var xomCount={}, households=[];
+  for(i=0;i<300;i++){
+    var size=sizes[i], xom=XOMS[i%6];
+    xomCount[xom]=(xomCount[xom]||0)+1;
+    var headGender = rng()<0.82?"Nam":"Nữ";
+    var minAge = size>=5?40:size>=3?33:26;
+    var headAge = ri(minAge,78), headBirth=2026-headAge;
+    var surname=pick(SURNAMES);
+    var members=[];
+    if(i===0){
+      members.push(person("Tống Giang",1968,"Nam","Chủ hộ"));
+      members[0].policy="";
+      headBirth=1968; surname="Tống"; headGender="Nam";
+    }else{
+      members.push(person(makeName(headGender,surname),headBirth,headGender,"Chủ hộ"));
+    }
+    var spouseGender = headGender==="Nam"?"Nữ":"Nam";
+    function addSpouse(){
+      members.push(person(makeName(spouseGender),headBirth+ri(-4,4),spouseGender,
+        spouseGender==="Nữ"?"Vợ":"Chồng"));
+    }
+    function addChild(k){
+      var g=rng()<0.51?"Nam":"Nữ";
+      var b=Math.min(2026, headBirth+23+k*ri(2,4)+ri(0,3));
+      members.push(person(makeName(g,surname),b,g,"Con"));
+    }
+    function addParent(){
+      var g=rng()<0.55?"Nữ":"Nam";
+      members.push(person(makeName(g,surname),headBirth-ri(23,30),g,g==="Nữ"?"Mẹ":"Cha"));
+    }
+    if(size===2){ if(rng()<0.75)addSpouse(); else addChild(0); }
+    else if(size===3){ addSpouse(); addChild(0); }
+    else if(size===4){ addSpouse(); addChild(0); addChild(1); }
+    else if(size===5){ addSpouse(); addChild(0); addChild(1); addParent(); }
+    else if(size===6){ addSpouse(); addChild(0); addChild(1); addChild(2); addParent(); }
+    var phone="09"+ri(10,99)+" "+String(ri(100,999))+" "+String(ri(100,999));
+    households.push({
+      id:"H"+String(i+1).padStart(3,"0"), xom:xom,
+      address:"Số "+xomCount[xom]+", "+STREETS[xom]+", "+xom,
+      phone:phone, policy:policyOf[i]||"", members:members
+    });
+  }
+  var paid=households.filter(function(){return rng()<0.71}).map(function(h){return h.id});
+  return {
+    households:households,
+    campaign:{title:"Quỹ thôn năm 2026", amountPer:100000, paid:paid},
+    transactions:[
+      {id:"T1",date:"2026-01-05",type:"thu",title:"Quỹ thôn còn lại chuyển sang",amount:18500000,note:""},
+      {id:"T2",date:"2026-03-15",type:"thu",title:"Ủng hộ sửa nhà văn hóa",amount:6200000,note:"12 hộ ủng hộ"},
+      {id:"T3",date:"2026-09-02",type:"thu",title:"Xã hỗ trợ hoạt động thôn",amount:5000000,note:""},
+      {id:"T4",date:"2026-02-10",type:"chi",title:"Điện nhà văn hóa quý I",amount:1450000,note:""},
+      {id:"T5",date:"2026-04-20",type:"chi",title:"Sửa loa kéo, mua micro",amount:2300000,note:""},
+      {id:"T6",date:"2026-06-01",type:"chi",title:"Tết Thiếu nhi 1/6",amount:3600000,note:"Quà cho trẻ em trong thôn"},
+      {id:"T7",date:"2026-08-16",type:"chi",title:"Vệ sinh đường làng, cắt cỏ",amount:1800000,note:""},
+      {id:"T8",date:"2026-10-01",type:"chi",title:"Quà người cao tuổi 1/10",amount:4200000,note:""},
+      {id:"T9",date:"2026-11-18",type:"chi",title:"Ngày hội Đại đoàn kết 18/11",amount:5500000,note:""}
+    ],
+    assets:[
+      {id:"A1",name:"Loa kéo",qty:2,condition:"Tốt",location:"Nhà văn hóa",borrower:"",borrowDate:""},
+      {id:"A2",name:"Âm ly + loa hội trường",qty:1,condition:"Tốt",location:"Nhà văn hóa",borrower:"",borrowDate:""},
+      {id:"A3",name:"Micro không dây",qty:4,condition:"Tốt",location:"Tủ thiết bị",borrower:"",borrowDate:""},
+      {id:"A4",name:"Bàn ghế hội trường (bộ)",qty:30,condition:"Tốt",location:"Nhà văn hóa",borrower:"Hộ H012 — đám cưới",borrowDate:"2026-12-28"},
+      {id:"A5",name:"Tivi 55 inch",qty:1,condition:"Tốt",location:"Nhà văn hóa",borrower:"",borrowDate:""},
+      {id:"A6",name:"Máy chiếu + màn chiếu",qty:1,condition:"Cần sửa",location:"Tủ thiết bị",borrower:"",borrowDate:""},
+      {id:"A7",name:"Quạt đứng",qty:6,condition:"Tốt",location:"Nhà văn hóa",borrower:"",borrowDate:""},
+      {id:"A8",name:"Tủ hồ sơ",qty:2,condition:"Tốt",location:"Phòng trưởng thôn",borrower:"",borrowDate:""},
+      {id:"A9",name:"Bạt che sân (tấm)",qty:4,condition:"Tốt",location:"Kho thôn",borrower:"Hộ H087 — đám giỗ",borrowDate:"2026-12-27"},
+      {id:"A10",name:"Máy phát điện",qty:1,condition:"Tốt",location:"Kho thôn",borrower:"",borrowDate:""},
+      {id:"A11",name:"Cờ Tổ quốc + cờ hội",qty:40,condition:"Tốt",location:"Kho thôn",borrower:"",borrowDate:""},
+      {id:"A12",name:"Xe đẩy hàng",qty:1,condition:"Hỏng",location:"Kho thôn",borrower:"",borrowDate:""}
+    ],
+    events:[
+      {date:"2027-01-03",time:"19:30",title:"Họp thôn tổng kết năm 2026",place:"Nhà văn hóa thôn"},
+      {date:"2027-01-10",time:"Cả ngày",title:"Hạn đóng Quỹ thôn năm 2026 đợt cuối",place:"Nhà trưởng thôn"},
+      {date:"2027-01-11",time:"07:00",title:"Ra quân vệ sinh đường làng đón Tết",place:"Sân nhà văn hóa"},
+      {date:"2027-01-18",time:"08:00",title:"Tặng quà Tết hộ chính sách, hộ nghèo",place:"Nhà văn hóa thôn"}
+    ],
+    movements:[
+      {date:"2026-12-20",text:"Hộ H045 đăng ký thêm 1 nhân khẩu chuyển đến"},
+      {date:"2026-12-12",text:"Hộ H128 có 1 trẻ mới sinh"}
+    ]
+  };
+}
+
+/* ============ Trạng thái (demo: lưu trên máy này) ============ */
+var LS_KEY="thon-dai-dai-demo-v1", state=null;
+try{
+  var raw=localStorage.getItem(LS_KEY);
+  if(raw){ var parsed=JSON.parse(raw);
+    if(parsed&&parsed.households&&parsed.households.length>=300) state=parsed; }
+}catch(e){}
+if(!state){ state=seedState(); save(); }
+function save(){ try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){} }
+
+var ui={view:"tongquan", q:"", xom:"", policy:"", hhLimit:40,
+  inviteMode:"xom", inviteXom:"Xóm Chợ", inviteQ:"", inviteSel:{}, invites:[],
+  fundQ:"", fundFilter:"", fundLimit:40, reportXom:""};
+
+/* ============ Tiện ích ============ */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD")
+  .replace(/[̀-ͯ]/g,"").replace(/đ/g,"d")}
+function money(n){return Number(n||0).toLocaleString("vi-VN")+" đ"}
+function fmtDate(iso){ if(!iso)return""; var p=iso.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+function ageOf(birth){return new Date().getFullYear()-birth}
+function headOf(h){return h.members.filter(function(m){return m.relation==="Chủ hộ"})[0]||h.members[0]}
+function activeMembers(h){return h.members.filter(function(m){return m.status==="Đang ở"})}
+function allActive(){var a=[];state.households.forEach(function(h){
+  activeMembers(h).forEach(function(m){a.push({h:h,m:m})})});return a}
+function fundTotals(){
+  var thu=0,chi=0;
+  state.transactions.forEach(function(t){ if(t.type==="thu")thu+=t.amount; else chi+=t.amount; });
+  var collected=state.campaign.paid.length*state.campaign.amountPer;
+  return {thu:thu+collected, chi:chi, left:thu+collected-chi, collected:collected};
+}
+function toast(msg){
+  document.getElementById("toastRoot").innerHTML='<div class="toast">'+esc(msg)+"</div>";
+  setTimeout(function(){document.getElementById("toastRoot").innerHTML=""},2600);
+}
+function downloadCSV(filename, rows){
+  var csv="﻿"+rows.map(function(r){return r.map(function(c){
+    var s=String(c==null?"":c); return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+  }).join(",")}).join("\r\n");
+  var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("Đã xuất file "+filename+" (mở bằng Excel)");
+}
+function openModal(html){
+  document.getElementById("modalRoot").innerHTML=
+    '<div class="overlay" data-action="overlay"><div class="sheet" role="dialog" aria-modal="true">'+html+"</div></div>";
+}
+function closeModal(){document.getElementById("modalRoot").innerHTML=""}
+
+/* ============ Tabs ============ */
+var TABS=[["tongquan","Tổng quan"],["hodan","Hộ dân"],["giaymoi","Giấy mời"],
+  ["thuchi","Thu chi"],["taisan","Tài sản"],["baocao","Báo cáo"]];
+function renderTabs(){
+  document.getElementById("tabGrid").innerHTML=TABS.map(function(t){
+    return '<button class="tab'+(ui.view===t[0]?" on":"")+'" data-action="tab" data-view="'+t[0]+'">'+t[1]+"</button>";
+  }).join("");
+  var act=allActive().length;
+  document.getElementById("headCount").textContent=
+    state.households.length+" hộ · "+act.toLocaleString("vi-VN")+" nhân khẩu";
+}
+function render(){
+  renderTabs();
+  var app=document.getElementById("app");
+  if(ui.view==="tongquan")app.innerHTML=viewOverview();
+  else if(ui.view==="hodan")app.innerHTML=viewHouseholds();
+  else if(ui.view==="giaymoi")app.innerHTML=viewInvite();
+  else if(ui.view==="thuchi")app.innerHTML=viewFund();
+  else if(ui.view==="taisan")app.innerHTML=viewAssets();
+  else app.innerHTML=viewReport();
+  bindView();
+}
+
+/* ============ 1. Tổng quan ============ */
+function viewOverview(){
+  var act=allActive(), f=fundTotals();
+  var policyHH=state.households.filter(function(h){return h.policy}).length;
+  var unpaid=state.households.length-state.campaign.paid.length;
+  var xomRows=XOMS.map(function(x){
+    var hh=state.households.filter(function(h){return h.xom===x});
+    var pp=0; hh.forEach(function(h){pp+=activeMembers(h).length});
+    return {x:x,hh:hh.length,pp:pp};
+  });
+  var maxPP=Math.max.apply(null,xomRows.map(function(r){return r.pp}));
+  return ''+
+  '<div class="stats">'+
+    stat(state.households.length,"Hộ dân","6 xóm")+
+    stat(act.length.toLocaleString("vi-VN"),"Nhân khẩu","đang sinh sống")+
+    stat(policyHH,"Hộ chính sách","nghèo, cận nghèo, NCC")+
+    stat(money(f.left),"Quỹ thôn còn lại","sau thu – chi")+
+  "</div>"+
+  '<div class="quick noprint">'+
+    '<button data-action="tab" data-view="giaymoi">Làm giấy mời họp</button>'+
+    '<button data-action="tab" data-view="thuchi">Ghi thu / chi</button>'+
+    '<button data-action="add-household">Thêm hộ mới</button>'+
+    '<button data-action="tab" data-view="baocao">Báo cáo nhanh</button>'+
+  "</div>"+
+  '<section class="card"><h2>Việc sắp tới</h2>'+
+    state.events.map(function(e){
+      var p=e.date.split("-");
+      return '<div class="event"><div class="date"><b>'+p[2]+'</b>thg '+Number(p[1])+"</div>"+
+        '<div class="grow"><div style="font-weight:800">'+esc(e.title)+"</div>"+
+        '<div class="muted">'+fmtDate(e.date)+" · "+esc(e.time)+" · "+esc(e.place)+"</div></div></div>";
+    }).join("")+
+  "</section>"+
+  '<section class="card"><h2>Quỹ thôn</h2>'+
+    '<div class="row between"><span>'+esc(state.campaign.title)+" ("+money(state.campaign.amountPer)+"/hộ)</span>"+
+    '<span class="money in">'+money(f.collected)+"</span></div>"+
+    '<div class="bar" style="margin:10px 0"><i style="width:'+
+      Math.round(state.campaign.paid.length/state.households.length*100)+'%"></i></div>'+
+    '<p class="muted">Đã đóng '+state.campaign.paid.length+"/"+state.households.length+
+      " hộ · còn <b>"+unpaid+" hộ chưa đóng</b></p>"+
+    '<button class="btn ghost block" style="margin-top:12px" data-action="tab" data-view="thuchi">Xem thu chi, nhắc hộ chưa đóng</button>'+
+  "</section>"+
+  '<section class="card"><h2>Dân số theo xóm</h2>'+
+    xomRows.map(function(r){
+      return '<div class="bar-row"><span style="font-weight:700">'+r.x+'</span>'+
+        '<div class="bar"><i style="width:'+Math.round(r.pp/maxPP*100)+'%"></i></div>'+
+        '<span class="n">'+r.pp+" ng.</span></div>"+
+        '<div class="small muted" style="margin:-4px 0 6px 128px">'+r.hh+" hộ</div>";
+    }).join("")+
+  "</section>"+
+  '<section class="card"><h2>Biến động gần đây</h2>'+
+    (state.movements.length?state.movements.slice(0,6).map(function(m){
+      return '<div class="event"><div class="grow"><div>'+esc(m.text)+'</div>'+
+        '<div class="muted small">'+fmtDate(m.date)+"</div></div></div>";
+    }).join(""):'<p class="muted">Chưa có biến động.</p>')+
+  "</section>"+
+  '<section class="card noprint"><h2>Dữ liệu mẫu</h2>'+
+    '<p class="muted">Toàn bộ tên người, số điện thoại trong app là giả lập để xem demo. '+
+    'Thay đổi của bác được lưu ngay trên máy này.</p>'+
+    '<button class="btn red block" style="margin-top:12px" data-action="reset">Khôi phục dữ liệu mẫu ban đầu</button>'+
+  "</section>";
+}
+function stat(num,lbl,sub){
+  return '<div class="stat"><div class="num">'+num+'</div><div class="lbl">'+lbl+
+    '</div><div class="sub">'+sub+"</div></div>";
+}
+
+/* ============ 2. Hộ dân ============ */
+function filteredHouseholds(){
+  var q=norm(ui.q);
+  return state.households.filter(function(h){
+    if(ui.xom&&h.xom!==ui.xom)return false;
+    if(ui.policy==="__none"&&h.policy)return false;
+    if(ui.policy&&ui.policy!=="__none"&&h.policy!==ui.policy)return false;
+    if(!q)return true;
+    var hay=norm(h.id+" "+h.address+" "+h.phone+" "+
+      h.members.map(function(m){return m.name}).join(" "));
+    return hay.indexOf(q)>=0;
+  });
+}
+function policyTag(p){
+  if(!p)return "";
+  var cls=p==="Hộ nghèo"?"red":p==="Hộ cận nghèo"?"amber":"blue";
+  return '<span class="tag '+cls+'">'+esc(p)+"</span>";
+}
+function viewHouseholds(){
+  var list=filteredHouseholds(), shown=list.slice(0,ui.hhLimit);
+  return '<section class="card"><h2>Hộ dân thôn Đại Đại</h2>'+
+    '<div class="searchbar">'+
+      '<input class="in grow" id="hhQ" type="search" placeholder="Tìm tên, mã hộ, số điện thoại…" value="'+esc(ui.q)+'">'+
+      '<select class="in" id="hhXom"><option value="">Tất cả xóm</option>'+
+        XOMS.map(function(x){return '<option'+(ui.xom===x?" selected":"")+">"+x+"</option>"}).join("")+"</select>"+
+      '<select class="in" id="hhPolicy"><option value="">Mọi diện</option>'+
+        POLICIES.map(function(p){return '<option'+(ui.policy===p?" selected":"")+">"+p+"</option>"}).join("")+
+        '<option value="__none"'+(ui.policy==="__none"?" selected":"")+">Không thuộc diện</option></select>"+
+    "</div>"+
+    '<div class="row between" style="margin-top:12px"><b>'+list.length+" hộ</b>"+
+      '<button class="btn sm" data-action="add-household">+ Thêm hộ</button></div>'+
+    (shown.length?shown.map(function(h){
+      var head=headOf(h), n=activeMembers(h).length;
+      return '<button class="item" data-action="open-household" data-id="'+h.id+'">'+
+        '<span class="row between"><span class="title">'+esc(head.name)+'</span>'+
+        '<span class="tag grey">'+h.id+"</span></span>"+
+        '<span class="muted" style="display:block;margin-top:4px">'+esc(h.address)+"</span>"+
+        '<span style="display:block;margin-top:6px"><span class="tag">'+h.xom+"</span>"+
+        '<span class="tag grey">'+n+" nhân khẩu</span>"+policyTag(h.policy)+
+        '<span class="tag grey">ĐT '+esc(h.phone)+"</span></span></button>";
+    }).join(""):'<div class="empty">Không tìm thấy hộ nào. Bác thử bỏ bớt điều kiện lọc.</div>')+
+    (list.length>ui.hhLimit?
+      '<button class="btn ghost block" data-action="hh-more">Xem thêm (còn '+(list.length-ui.hhLimit)+" hộ)</button>":"")+
+  "</section>";
+}
+function findHousehold(id){return state.households.filter(function(h){return h.id===id})[0]}
+function openHousehold(id){
+  var h=findHousehold(id); if(!h)return;
+  var rows=h.members.map(function(m){
+    var gone=m.status!=="Đang ở";
+    return "<tr"+(gone?' style="opacity:.55"':"")+"><td><b>"+esc(m.name)+"</b>"+
+      (m.policy?'<br><span class="tag blue">'+esc(m.policy)+"</span>":"")+
+      (gone?'<br><span class="tag red">'+esc(m.status)+"</span>":"")+"</td>"+
+      "<td>"+m.birth+"<br><span class='muted small'>"+ageOf(m.birth)+" tuổi</span></td>"+
+      "<td>"+esc(m.gender)+"<br><span class='muted small'>"+esc(m.relation)+"</span></td>"+
+      '<td><button class="btn ghost sm" data-action="edit-member" data-hid="'+h.id+'" data-mid="'+m.id+'">Sửa</button> '+
+      (gone?'<button class="btn ghost sm" data-action="member-status" data-hid="'+h.id+'" data-mid="'+m.id+'" data-status="Đang ở">Khôi phục</button>'
+           :'<button class="btn red sm" data-action="member-status" data-hid="'+h.id+'" data-mid="'+m.id+'" data-status="Đã mất">Mất</button> '+
+            '<button class="btn red sm" data-action="member-status" data-hid="'+h.id+'" data-mid="'+m.id+'" data-status="Chuyển đi">Chuyển đi</button>')+
+      "</td></tr>";
+  }).join("");
+  openModal(
+    '<div class="row between"><h2>Hộ '+h.id+" — "+esc(headOf(h).name)+"</h2>"+
+    '<button class="btn ghost sm" data-action="close-modal">Đóng</button></div>'+
+    '<p class="muted" style="margin:6px 0">'+esc(h.address)+" · ĐT "+esc(h.phone)+" "+policyTag(h.policy)+"</p>"+
+    "<h3 style='margin-top:14px'>Nhân khẩu ("+activeMembers(h).length+" đang ở)</h3>"+
+    "<table><tr><th>Họ tên</th><th>Năm sinh</th><th>Giới tính</th><th></th></tr>"+rows+"</table>"+
+    '<form id="addMemberForm" data-hid="'+h.id+'"><h3 style="margin-top:18px">Thêm nhân khẩu (sinh / chuyển đến)</h3>'+
+      '<div class="form-grid"><div><label class="f">Họ tên</label><input class="in" name="name" required></div>'+
+      '<div><label class="f">Năm sinh</label><input class="in" name="birth" type="number" min="1920" max="2027" required></div>'+
+      '<div><label class="f">Giới tính</label><select class="in" name="gender"><option>Nam</option><option>Nữ</option></select></div>'+
+      '<div><label class="f">Quan hệ với chủ hộ</label><select class="in" name="relation">'+
+        ["Con","Vợ","Chồng","Cha","Mẹ","Cháu","Anh/Chị/Em","Khác"].map(function(r){return "<option>"+r+"</option>"}).join("")+
+      "</select></div></div>"+
+      '<button class="btn block" style="margin-top:14px">Thêm nhân khẩu</button></form>'+
+    '<form id="editHouseholdForm" data-hid="'+h.id+'"><h3 style="margin-top:20px">Sửa thông tin hộ</h3>'+
+      '<div class="form-grid"><div><label class="f">Xóm</label><select class="in" name="xom">'+
+        XOMS.map(function(x){return '<option'+(h.xom===x?" selected":"")+">"+x+"</option>"}).join("")+"</select></div>"+
+      '<div><label class="f">Diện chính sách</label><select class="in" name="policy"><option value="">Không thuộc diện</option>'+
+        POLICIES.map(function(p){return '<option'+(h.policy===p?" selected":"")+">"+p+"</option>"}).join("")+"</select></div>"+
+      '<div><label class="f">Địa chỉ</label><input class="in" name="address" value="'+esc(h.address)+'"></div>'+
+      '<div><label class="f">Số điện thoại</label><input class="in" name="phone" value="'+esc(h.phone)+'"></div></div>'+
+      '<button class="btn ghost block" style="margin-top:14px">Lưu thông tin hộ</button></form>'
+  );
+  bindModalForms();
+}
+function addHouseholdModal(){
+  openModal('<div class="row between"><h2>Thêm hộ mới</h2>'+
+    '<button class="btn ghost sm" data-action="close-modal">Đóng</button></div>'+
+    '<form id="addHouseholdForm"><div class="form-grid">'+
+    '<div><label class="f">Họ tên chủ hộ</label><input class="in" name="name" required></div>'+
+    '<div><label class="f">Năm sinh chủ hộ</label><input class="in" name="birth" type="number" min="1920" max="2010" required></div>'+
+    '<div><label class="f">Giới tính</label><select class="in" name="gender"><option>Nam</option><option>Nữ</option></select></div>'+
+    '<div><label class="f">Xóm</label><select class="in" name="xom">'+
+      XOMS.map(function(x){return "<option>"+x+"</option>"}).join("")+"</select></div>"+
+    '<div><label class="f">Địa chỉ</label><input class="in" name="address" placeholder="Số nhà, đường…"></div>'+
+    '<div><label class="f">Số điện thoại</label><input class="in" name="phone"></div>'+
+    '<div><label class="f">Diện chính sách</label><select class="in" name="policy"><option value="">Không thuộc diện</option>'+
+      POLICIES.map(function(p){return "<option>"+p+"</option>"}).join("")+"</select></div></div>"+
+    '<button class="btn block" style="margin-top:16px">Thêm hộ</button></form>');
+  bindModalForms();
+}
+function editMemberModal(hid,mid){
+  var h=findHousehold(hid), m=h.members.filter(function(x){return x.id===mid})[0];
+  openModal('<div class="row between"><h2>Sửa nhân khẩu</h2>'+
+    '<button class="btn ghost sm" data-action="open-household" data-id="'+hid+'">Quay lại</button></div>'+
+    '<form id="editMemberForm" data-hid="'+hid+'" data-mid="'+mid+'"><div class="form-grid">'+
+    '<div><label class="f">Họ tên</label><input class="in" name="name" value="'+esc(m.name)+'" required></div>'+
+    '<div><label class="f">Năm sinh</label><input class="in" name="birth" type="number" min="1920" max="2027" value="'+m.birth+'" required></div>'+
+    '<div><label class="f">Giới tính</label><select class="in" name="gender">'+
+      ["Nam","Nữ"].map(function(g){return '<option'+(m.gender===g?" selected":"")+">"+g+"</option>"}).join("")+"</select></div>"+
+    '<div><label class="f">Quan hệ với chủ hộ</label><select class="in" name="relation">'+
+      ["Chủ hộ","Vợ","Chồng","Con","Cha","Mẹ","Cháu","Anh/Chị/Em","Khác"].map(function(r){
+        return '<option'+(m.relation===r?" selected":"")+">"+r+"</option>"}).join("")+"</select></div>"+
+    '<div><label class="f">Diện cá nhân</label><select class="in" name="policy"><option value="">Không</option>'+
+      ["Người cao tuổi","Người có công","Khuyết tật"].map(function(p){
+        return '<option'+(m.policy===p?" selected":"")+">"+p+"</option>"}).join("")+"</select></div></div>"+
+    '<button class="btn block" style="margin-top:16px">Lưu</button></form>');
+  bindModalForms();
+}
+function logMovement(text){
+  state.movements.unshift({date:new Date().toISOString().slice(0,10),text:text});
+}
+
+/* ============ 3. Giấy mời họp ============ */
+function inviteRecipients(){
+  if(ui.inviteMode==="all")return state.households;
+  if(ui.inviteMode==="xom")return state.households.filter(function(h){return h.xom===ui.inviteXom});
+  if(ui.inviteMode==="policy")return state.households.filter(function(h){return h.policy});
+  return state.households.filter(function(h){return ui.inviteSel[h.id]});
+}
+function viewInvite(){
+  var recips=inviteRecipients();
+  var manual="";
+  if(ui.inviteMode==="manual"){
+    var q=norm(ui.inviteQ);
+    var list=state.households.filter(function(h){
+      return !q||norm(h.id+" "+headOf(h).name+" "+h.address).indexOf(q)>=0;
+    }).slice(0,50);
+    manual='<label class="f">Tìm và tích chọn hộ nhận giấy mời</label>'+
+      '<input class="in" id="inviteQ" type="search" placeholder="Tìm tên chủ hộ, mã hộ…" value="'+esc(ui.inviteQ)+'">'+
+      '<div style="margin-top:8px">'+list.map(function(h){
+        return '<label class="checkline"><input type="checkbox" data-invite-check="'+h.id+'"'+
+          (ui.inviteSel[h.id]?" checked":"")+"><span><b>"+esc(headOf(h).name)+"</b> · "+h.id+
+          ' <span class="muted">'+esc(h.address)+"</span></span></label>";
+      }).join("")+"</div>"+
+      '<p class="muted small">Hiện tối đa 50 hộ khớp tìm kiếm. Đã chọn: <b>'+recips.length+" hộ</b></p>";
+  }
+  return '<section class="card noprint"><h2>Giấy mời họp thôn</h2>'+
+    '<form id="inviteForm">'+
+    '<label class="f">Nội dung họp</label>'+
+    '<select class="in" id="inviteTopic">'+
+      ["Họp thôn tổng kết năm 2026, triển khai nhiệm vụ năm 2027",
+       "Họp bàn đóng góp Quỹ thôn và làm đường bê tông",
+       "Họp bình xét hộ nghèo, hộ cận nghèo năm 2027",
+       "Họp triển khai vệ sinh môi trường, an ninh trật tự"].map(function(t){
+         return "<option>"+t+"</option>"}).join("")+"</select>"+
+    '<label class="f">Ghi thêm (không bắt buộc)</label>'+
+    '<textarea class="in" id="inviteNote" placeholder="Ví dụ: Đề nghị các hộ mang theo sổ hộ khẩu…"></textarea>'+
+    '<div class="form-grid"><div><label class="f">Ngày họp</label>'+
+      '<input class="in" id="inviteDate" type="date" value="2027-01-03" required></div>'+
+    '<div><label class="f">Giờ họp</label><input class="in" id="inviteTime" type="time" value="19:30" required></div>'+
+    '<div><label class="f">Địa điểm</label><input class="in" id="invitePlace" value="Nhà văn hóa thôn Đại Đại"></div>'+
+    '<div><label class="f">Người nhận</label><select class="in" id="inviteMode">'+
+      [["xom","Chủ hộ theo xóm"],["all","Tất cả chủ hộ ("+state.households.length+")"],
+       ["policy","Hộ chính sách"],["manual","Chọn từng hộ"]].map(function(o){
+        return '<option value="'+o[0]+'"'+(ui.inviteMode===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+
+    "</select></div></div>"+
+    (ui.inviteMode==="xom"?'<label class="f">Chọn xóm</label><select class="in" id="inviteXom">'+
+      XOMS.map(function(x){return '<option'+(ui.inviteXom===x?" selected":"")+">"+x+"</option>"}).join("")+"</select>":"")+
+    manual+
+    '<p style="margin:14px 0 4px">Sẽ sinh <b>'+recips.length+" giấy mời</b>"+
+      (recips.length>100?' <span class="tag amber">Nhiều giấy — in sẽ dài</span>':"")+"</p>"+
+    '<button class="btn block" '+(recips.length?"":"disabled")+">Sinh giấy mời hàng loạt</button>"+
+    "</form></section>"+
+    (ui.invites.length?
+      '<div class="printbar"><button class="btn ghost" data-action="exit-print">← Quay lại sửa</button>'+
+      '<span class="muted" style="align-self:center">Bấm lệnh <b>In</b> của trình duyệt (hoặc Chia sẻ → In) rồi chọn “Lưu thành PDF”.</span></div>'+
+      '<section class="card" id="invitePreview"><div class="row between noprint">'+
+      "<h2>Xem trước "+ui.invites.length+" giấy mời</h2>"+
+      '<button class="btn amber" data-action="print-preview">Bản in / xuất PDF</button></div>'+
+      ui.invites.join("")+"</section>":"");
+}
+function buildInvites(topic,note,date,time,place){
+  var d=new Date(date+"T00:00:00");
+  var thu=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][d.getDay()];
+  var dateStr=thu+", ngày "+d.getDate()+" tháng "+(d.getMonth()+1)+" năm "+d.getFullYear();
+  var timeStr=time.replace(":"," giờ ");
+  ui.invites=inviteRecipients().map(function(h){
+    var head=headOf(h), xung=head.gender==="Nữ"?"Bà":"Ông";
+    return '<article class="invite">'+
+      '<div class="qh">Cộng hòa xã hội chủ nghĩa Việt Nam</div>'+
+      '<div class="dl">Độc lập – Tự do – Hạnh phúc</div><div class="rule"></div>'+
+      '<div class="org">UBND XÃ ĐẠI KHÁI<br><b>THÔN ĐẠI ĐẠI</b></div>'+
+      "<h3>Giấy mời họp thôn</h3>"+
+      "<p>Kính mời: <b>"+xung+" "+esc(head.name)+"</b> — chủ hộ "+h.id+"</p>"+
+      "<p>Địa chỉ: "+esc(h.address)+", xã Đại Khái, thành phố Đại Trà.</p>"+
+      "<p>Trân trọng kính mời "+xung.toLowerCase()+" đến dự cuộc họp thôn với nội dung: <b>"+esc(topic)+"</b>.</p>"+
+      (note?"<p>"+esc(note)+"</p>":"")+
+      "<p>Thời gian: <b>"+timeStr+", "+dateStr+"</b>.</p>"+
+      "<p>Địa điểm: <b>"+esc(place)+"</b>.</p>"+
+      "<p>Đề nghị "+xung.toLowerCase()+" đến đúng giờ để cuộc họp đạt kết quả tốt.</p>"+
+      '<div class="sign"><p>Đại Đại, ngày '+new Date().getDate()+" tháng "+
+        (new Date().getMonth()+1)+" năm "+new Date().getFullYear()+"</p>"+
+      "<p><b>TRƯỞNG THÔN</b></p><div class='name'>Tống Giang</div></div></article>";
+  });
+}
+
+/* ============ 4. Thu chi ============ */
+function viewFund(){
+  var f=fundTotals(), c=state.campaign;
+  var q=norm(ui.fundQ);
+  var list=state.households.filter(function(h){
+    var paid=c.paid.indexOf(h.id)>=0;
+    if(ui.fundFilter==="paid"&&!paid)return false;
+    if(ui.fundFilter==="unpaid"&&paid)return false;
+    return !q||norm(h.id+" "+headOf(h).name+" "+h.xom).indexOf(q)>=0;
+  });
+  var tx=state.transactions.slice().sort(function(a,b){return b.date<a.date?-1:1});
+  return '<div class="stats">'+
+    stat(money(f.left),"Quỹ còn lại","")+
+    stat(money(f.thu),"Tổng thu","gồm quỹ hộ đóng")+
+    stat(money(f.chi),"Tổng chi","")+
+    stat(c.paid.length+"/"+state.households.length,"Hộ đã đóng quỹ","còn "+(state.households.length-c.paid.length)+" hộ")+
+  "</div>"+
+  '<section class="card"><h2>Ghi thu / chi</h2><form id="txForm"><div class="form-grid">'+
+    '<div><label class="f">Loại</label><select class="in" name="type"><option value="thu">Thu</option><option value="chi">Chi</option></select></div>'+
+    '<div><label class="f">Số tiền (đ)</label><input class="in" name="amount" type="number" min="1000" step="1000" placeholder="Ví dụ: 500000" required></div>'+
+    '<div><label class="f">Nội dung</label><input class="in" name="title" placeholder="Ví dụ: Mua bóng đèn nhà văn hóa" required></div>'+
+    '<div><label class="f">Ngày</label><input class="in" name="date" type="date" value="'+new Date().toISOString().slice(0,10)+'"></div></div>'+
+    '<button class="btn block" style="margin-top:14px">Ghi vào sổ quỹ</button></form></section>'+
+  '<section class="card"><div class="row between"><h2>'+esc(c.title)+"</h2>"+
+    '<span class="money in">'+money(f.collected)+"</span></div>"+
+    '<p class="muted">Mỗi hộ đóng '+money(c.amountPer)+". Bấm nút bên phải để đánh dấu đã / chưa đóng, quỹ tự nhảy số.</p>"+
+    '<div class="bar" style="margin:12px 0"><i style="width:'+
+      Math.round(c.paid.length/state.households.length*100)+'%"></i></div>'+
+    '<div class="searchbar"><input class="in grow" id="fundQ" type="search" placeholder="Tìm hộ…" value="'+esc(ui.fundQ)+'">'+
+    '<select class="in" id="fundFilter">'+
+      [["","Tất cả hộ"],["unpaid","Chưa đóng"],["paid","Đã đóng"]].map(function(o){
+        return '<option value="'+o[0]+'"'+(ui.fundFilter===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+
+    "</select></div>"+
+    '<p style="margin:12px 0 2px"><b>'+list.length+" hộ</b></p>"+
+    list.slice(0,ui.fundLimit).map(function(h){
+      var paid=c.paid.indexOf(h.id)>=0;
+      return '<div class="item"><span class="title">'+esc(headOf(h).name)+'</span> '+
+        '<span class="tag grey">'+h.id+"</span>"+
+        '<div class="muted small" style="margin:3px 0 8px">'+h.xom+" · ĐT "+esc(h.phone)+"</div>"+
+        '<div class="row between">'+
+        (paid?'<span class="tag">Đã đóng</span>':'<span class="tag red">Chưa đóng</span>')+
+        '<button class="btn sm '+(paid?"ghost":"")+'" data-action="toggle-paid" data-id="'+h.id+'">'+
+          (paid?"Bỏ đánh dấu":"Đánh dấu đã đóng")+"</button></div></div>";
+    }).join("")+
+    (list.length>ui.fundLimit?'<button class="btn ghost block" data-action="fund-more">Xem thêm (còn '+(list.length-ui.fundLimit)+" hộ)</button>":"")+
+  "</section>"+
+  '<section class="card"><div class="row between"><h2>Sổ thu chi</h2>'+
+    '<button class="btn ghost sm" data-action="export-fund">Xuất Excel</button></div>'+
+    "<table><tr><th>Ngày</th><th>Nội dung</th><th style='text-align:right'>Số tiền</th><th></th></tr>"+
+    tx.map(function(t){
+      return "<tr><td>"+fmtDate(t.date)+"</td><td><b>"+esc(t.title)+"</b>"+
+        (t.note?'<br><span class="muted small">'+esc(t.note)+"</span>":"")+"</td>"+
+        '<td style="text-align:right" class="money '+(t.type==="thu"?"in":"out")+'">'+
+          (t.type==="thu"?"+":"−")+money(t.amount)+"</td>"+
+        '<td><button class="btn red sm" data-action="del-tx" data-id="'+t.id+'">Xóa</button></td></tr>';
+    }).join("")+"</table></section>";
+}
+
+/* ============ 5. Tài sản ============ */
+function viewAssets(){
+  var borrowed=state.assets.filter(function(a){return a.borrower}).length;
+  var needFix=state.assets.filter(function(a){return a.condition!=="Tốt"}).length;
+  return '<div class="stats">'+
+    stat(state.assets.length,"Loại tài sản","nhà văn hóa, kho thôn")+
+    stat(borrowed,"Đang cho mượn","")+
+    stat(needFix,"Cần sửa / hỏng","")+
+    stat(state.assets.reduce(function(s,a){return s+a.qty},0),"Tổng số lượng","")+
+  "</div>"+
+  '<section class="card"><h2>Tài sản thôn</h2>'+
+    state.assets.map(function(a){
+      var condCls=a.condition==="Tốt"?"":a.condition==="Cần sửa"?"amber":"red";
+      return '<div class="item"><div class="row between"><div class="grow">'+
+        '<span class="title">'+esc(a.name)+'</span> <span class="tag grey">SL '+a.qty+"</span>"+
+        '<span class="tag '+condCls+'">'+esc(a.condition)+"</span>"+
+        '<div class="muted small">Để tại: '+esc(a.location)+
+        (a.borrower?" · <b>Đang mượn: "+esc(a.borrower)+"</b> từ "+fmtDate(a.borrowDate):" · Sẵn sàng")+
+        "</div></div>"+
+        (a.borrower?'<button class="btn sm" data-action="return-asset" data-id="'+a.id+'">Đã trả</button>'
+                   :'<button class="btn ghost sm" data-action="borrow-asset" data-id="'+a.id+'">Cho mượn</button>')+
+        "</div></div>";
+    }).join("")+
+  "</section>"+
+  '<section class="card"><h2>Thêm tài sản</h2><form id="assetForm"><div class="form-grid">'+
+    '<div><label class="f">Tên tài sản</label><input class="in" name="name" required></div>'+
+    '<div><label class="f">Số lượng</label><input class="in" name="qty" type="number" min="1" value="1"></div>'+
+    '<div><label class="f">Tình trạng</label><select class="in" name="condition"><option>Tốt</option><option>Cần sửa</option><option>Hỏng</option></select></div>'+
+    '<div><label class="f">Nơi để</label><input class="in" name="location" value="Nhà văn hóa"></div></div>'+
+    '<button class="btn block" style="margin-top:14px">Thêm tài sản</button></form></section>';
+}
+function borrowModal(id){
+  var a=state.assets.filter(function(x){return x.id===id})[0];
+  openModal('<div class="row between"><h2>Cho mượn: '+esc(a.name)+"</h2>"+
+    '<button class="btn ghost sm" data-action="close-modal">Đóng</button></div>'+
+    '<form id="borrowForm" data-id="'+id+'">'+
+    '<label class="f">Người / hộ mượn</label><input class="in" name="borrower" placeholder="Ví dụ: Hộ H012 — đám cưới" required>'+
+    '<label class="f">Ngày mượn</label><input class="in" name="date" type="date" value="'+new Date().toISOString().slice(0,10)+'">'+
+    '<button class="btn block" style="margin-top:16px">Ghi cho mượn</button></form>');
+  bindModalForms();
+}
+
+/* ============ 6. Báo cáo ============ */
+function viewReport(){
+  var act=allActive();
+  var groups=[["0–5 tuổi",0,5],["6–15 tuổi",6,15],["16–29 tuổi",16,29],
+    ["30–44 tuổi",30,44],["45–59 tuổi",45,59],["60 tuổi trở lên",60,200]];
+  var ageRows=groups.map(function(g){
+    return {lbl:g[0],n:act.filter(function(x){var a=ageOf(x.m.birth);return a>=g[1]&&a<=g[2]}).length};
+  });
+  var male=act.filter(function(x){return x.m.gender==="Nam"}).length;
+  var female=act.length-male;
+  var maxAge=Math.max.apply(null,ageRows.map(function(r){return r.n}));
+  function barRow(lbl,n,max){
+    return '<div class="bar-row"><span style="font-weight:700">'+lbl+'</span>'+
+      '<div class="bar"><i style="width:'+(max?Math.round(n/max*100):0)+'%"></i></div>'+
+      '<span class="n">'+n+"</span></div>";
+  }
+  var policyRows=POLICIES.map(function(p){
+    return {lbl:p,n:state.households.filter(function(h){return h.policy===p}).length};
+  });
+  var elders=act.filter(function(x){return ageOf(x.m.birth)>=60}).length;
+  var children=act.filter(function(x){return ageOf(x.m.birth)<16}).length;
+  return '<div class="stats">'+
+    stat(state.households.length,"Hộ dân","")+
+    stat(act.length.toLocaleString("vi-VN"),"Nhân khẩu","")+
+    stat(elders,"Người từ 60 tuổi","")+
+    stat(children,"Trẻ dưới 16 tuổi","")+
+  "</div>"+
+  '<section class="card"><h2>Nhân khẩu theo độ tuổi</h2>'+
+    ageRows.map(function(r){return barRow(r.lbl,r.n,maxAge)}).join("")+"</section>"+
+  '<section class="card"><h2>Giới tính</h2>'+
+    barRow("Nam",male,act.length)+barRow("Nữ",female,act.length)+
+    '<p class="muted">Nam '+male+" người ("+Math.round(male/act.length*100)+"%) · Nữ "+female+
+      " người ("+Math.round(female/act.length*100)+"%)</p></section>"+
+  '<section class="card"><h2>Hộ chính sách</h2>'+
+    policyRows.map(function(r){return barRow(r.lbl,r.n,state.households.length)}).join("")+
+    '<p class="muted">Tổng '+(policyRows.reduce(function(s,r){return s+r.n},0))+" / "+
+      state.households.length+" hộ thuộc diện chính sách.</p></section>"+
+  '<section class="card"><h2>Xuất danh sách ra Excel</h2>'+
+    '<p class="muted" style="margin-bottom:12px">File CSV mở trực tiếp bằng Excel, giữ đúng dấu tiếng Việt.</p>'+
+    '<div class="quick"><button data-action="export-households">Danh sách hộ dân</button>'+
+    '<button data-action="export-people">Danh sách nhân khẩu</button>'+
+    '<button data-action="export-policy">Hộ chính sách</button>'+
+    '<button data-action="export-fund">Báo cáo thu chi</button></div></section>';
+}
+
+/* ============ Xuất Excel (CSV) ============ */
+function exportHouseholds(onlyPolicy){
+  var rows=[["Mã hộ","Chủ hộ","Năm sinh","Xóm","Địa chỉ","Điện thoại","Diện chính sách","Số nhân khẩu","Đã đóng quỹ thôn"]];
+  state.households.filter(function(h){return !onlyPolicy||h.policy}).forEach(function(h){
+    var head=headOf(h);
+    rows.push([h.id,head.name,head.birth,h.xom,h.address,h.phone,h.policy||"",
+      activeMembers(h).length, state.campaign.paid.indexOf(h.id)>=0?"Đã đóng":"Chưa đóng"]);
+  });
+  downloadCSV(onlyPolicy?"ho-chinh-sach-thon-dai-dai.csv":"danh-sach-ho-dan-thon-dai-dai.csv",rows);
+}
+function exportPeople(){
+  var rows=[["Mã hộ","Họ tên","Năm sinh","Tuổi","Giới tính","Quan hệ với chủ hộ","Xóm","Diện cá nhân","Trạng thái"]];
+  state.households.forEach(function(h){h.members.forEach(function(m){
+    rows.push([h.id,m.name,m.birth,ageOf(m.birth),m.gender,m.relation,h.xom,m.policy||"",m.status]);
+  })});
+  downloadCSV("danh-sach-nhan-khau-thon-dai-dai.csv",rows);
+}
+function exportFund(){
+  var f=fundTotals(), c=state.campaign;
+  var rows=[["BÁO CÁO THU CHI THÔN ĐẠI ĐẠI — DỮ LIỆU GIẢ LẬP"],[],
+    ["Ngày","Loại","Nội dung","Số tiền (đ)","Ghi chú"]];
+  state.transactions.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(t){
+    rows.push([fmtDate(t.date),t.type==="thu"?"Thu":"Chi",t.title,t.amount,t.note||""]);
+  });
+  rows.push([], [c.title+" ("+money(c.amountPer)+"/hộ)","Đã đóng "+c.paid.length+"/"+state.households.length+" hộ","",f.collected,""]);
+  rows.push(["TỔNG THU","","",f.thu,""],["TỔNG CHI","","",f.chi,""],["QUỸ CÒN LẠI","","",f.left,""],[],
+    ["Hộ chưa đóng quỹ","","","",""]);
+  state.households.filter(function(h){return c.paid.indexOf(h.id)<0}).forEach(function(h){
+    rows.push([h.id,headOf(h).name,h.xom,h.phone,""]);
+  });
+  downloadCSV("bao-cao-thu-chi-thon-dai-dai.csv",rows);
+}
+
+/* ============ Gắn sự kiện ============ */
+function on(id,ev,fn){var el=document.getElementById(id);if(el)el.addEventListener(ev,fn)}
+function bindView(){
+  on("hhQ","input",function(e){ui.q=e.target.value;ui.hhLimit=40;refreshList()});
+  on("hhXom","change",function(e){ui.xom=e.target.value;ui.hhLimit=40;render()});
+  on("hhPolicy","change",function(e){ui.policy=e.target.value;ui.hhLimit=40;render()});
+  on("fundQ","input",function(e){ui.fundQ=e.target.value;ui.fundLimit=40;refreshList()});
+  on("fundFilter","change",function(e){ui.fundFilter=e.target.value;ui.fundLimit=40;render()});
+  on("inviteMode","change",function(e){ui.inviteMode=e.target.value;ui.invites=[];render()});
+  on("inviteXom","change",function(e){ui.inviteXom=e.target.value;render()});
+  on("inviteQ","input",function(e){ui.inviteQ=e.target.value;refreshList()});
+  document.querySelectorAll("[data-invite-check]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      if(cb.checked)ui.inviteSel[cb.getAttribute("data-invite-check")]=true;
+      else delete ui.inviteSel[cb.getAttribute("data-invite-check")];
+      render();
+    });
+  });
+  on("inviteForm","submit",function(e){
+    e.preventDefault();
+    buildInvites(document.getElementById("inviteTopic").value,
+      document.getElementById("inviteNote").value.trim(),
+      document.getElementById("inviteDate").value,
+      document.getElementById("inviteTime").value,
+      document.getElementById("invitePlace").value.trim()||"Nhà văn hóa thôn Đại Đại");
+    render();
+    var pv=document.getElementById("invitePreview");
+    if(pv)pv.scrollIntoView({behavior:"smooth"});
+    toast("Đã sinh "+ui.invites.length+" giấy mời");
+  });
+  on("txForm","submit",function(e){
+    e.preventDefault(); var fd=new FormData(e.target);
+    state.transactions.push({id:"T"+Date.now(),date:fd.get("date")||new Date().toISOString().slice(0,10),
+      type:fd.get("type"),title:String(fd.get("title")).trim(),
+      amount:Math.abs(Number(fd.get("amount"))||0),note:""});
+    save(); render(); toast("Đã ghi vào sổ quỹ. Quỹ còn lại: "+money(fundTotals().left));
+  });
+  on("assetForm","submit",function(e){
+    e.preventDefault(); var fd=new FormData(e.target);
+    state.assets.push({id:"A"+Date.now(),name:String(fd.get("name")).trim(),
+      qty:Math.max(1,Number(fd.get("qty"))||1),condition:fd.get("condition"),
+      location:String(fd.get("location")).trim()||"Nhà văn hóa",borrower:"",borrowDate:""});
+    save(); render(); toast("Đã thêm tài sản");
+  });
+}
+/* Vẽ lại nhưng giữ con trỏ trong ô tìm kiếm */
+function refreshList(){
+  var active=document.activeElement, id=active&&active.id, pos=active&&active.selectionStart;
+  render();
+  if(id){var el=document.getElementById(id);
+    if(el){el.focus(); try{el.setSelectionRange(pos,pos)}catch(e){}}}
+}
+function bindModalForms(){
+  on("addMemberForm","submit",function(e){
+    e.preventDefault(); var fd=new FormData(e.target), h=findHousehold(e.target.getAttribute("data-hid"));
+    var m=person(String(fd.get("name")).trim(),Number(fd.get("birth")),fd.get("gender"),fd.get("relation"));
+    h.members.push(m);
+    logMovement("Hộ "+h.id+" thêm nhân khẩu "+m.name+" ("+fd.get("relation")+")");
+    save(); render(); openHousehold(h.id); toast("Đã thêm nhân khẩu "+m.name);
+  });
+  on("editHouseholdForm","submit",function(e){
+    e.preventDefault(); var fd=new FormData(e.target), h=findHousehold(e.target.getAttribute("data-hid"));
+    h.xom=fd.get("xom"); h.policy=fd.get("policy");
+    h.address=String(fd.get("address")).trim(); h.phone=String(fd.get("phone")).trim();
+    save(); render(); openHousehold(h.id); toast("Đã lưu thông tin hộ "+h.id);
+  });
+  on("addHouseholdForm","submit",function(e){
+    e.preventDefault(); var fd=new FormData(e.target);
+    var num=state.households.length+1, id="H"+String(num).padStart(3,"0");
+    while(findHousehold(id)){num++;id="H"+String(num).padStart(3,"0")}
+    var xom=fd.get("xom");
+    state.households.push({id:id,xom:xom,
+      address:String(fd.get("address")).trim()||(xom+", thôn Đại Đại"),
+      phone:String(fd.get("phone")).trim(),policy:fd.get("policy"),
+      members:[person(String(fd.get("name")).trim(),Number(fd.get("birth")),fd.get("gender"),"Chủ hộ")]});
+    logMovement("Thêm hộ mới "+id+" — "+fd.get("name")+" ("+xom+")");
+    save(); closeModal(); ui.view="hodan"; render(); toast("Đã thêm hộ "+id);
+  });
+  on("editMemberForm","submit",function(e){
+    e.preventDefault(); var fd=new FormData(e.target);
+    var h=findHousehold(e.target.getAttribute("data-hid"));
+    var m=h.members.filter(function(x){return x.id===e.target.getAttribute("data-mid")})[0];
+    m.name=String(fd.get("name")).trim(); m.birth=Number(fd.get("birth"));
+    m.gender=fd.get("gender"); m.relation=fd.get("relation"); m.policy=fd.get("policy");
+    save(); render(); openHousehold(h.id); toast("Đã lưu nhân khẩu");
+  });
+  on("borrowForm","submit",function(e){
+    e.preventDefault(); var fd=new FormData(e.target);
+    var a=state.assets.filter(function(x){return x.id===e.target.getAttribute("data-id")})[0];
+    a.borrower=String(fd.get("borrower")).trim(); a.borrowDate=fd.get("date");
+    save(); closeModal(); render(); toast("Đã ghi cho mượn "+a.name);
+  });
+}
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-action]"); if(!el)return;
+  var action=el.getAttribute("data-action"), id=el.getAttribute("data-id");
+  if(action==="tab"){ui.view=el.getAttribute("data-view");
+    document.body.classList.remove("printing"); render(); window.scrollTo({top:0});}
+  else if(action==="hh-more"){ui.hhLimit+=40;render()}
+  else if(action==="fund-more"){ui.fundLimit+=40;render()}
+  else if(action==="open-household"){openHousehold(id)}
+  else if(action==="add-household"){addHouseholdModal()}
+  else if(action==="edit-member"){editMemberModal(el.getAttribute("data-hid"),el.getAttribute("data-mid"))}
+  else if(action==="member-status"){
+    var h=findHousehold(el.getAttribute("data-hid"));
+    var m=h.members.filter(function(x){return x.id===el.getAttribute("data-mid")})[0];
+    m.status=el.getAttribute("data-status");
+    logMovement("Hộ "+h.id+": "+m.name+" — "+m.status.toLowerCase());
+    save(); render(); openHousehold(h.id);
+    toast(m.name+": "+m.status+". Nhân khẩu hiện tại: "+allActive().length);
+  }
+  else if(action==="toggle-paid"){
+    var i=state.campaign.paid.indexOf(id);
+    if(i>=0)state.campaign.paid.splice(i,1); else state.campaign.paid.push(id);
+    save(); render();
+    toast(i>=0?"Đã bỏ đánh dấu đóng quỹ":"Đã đánh dấu đóng quỹ. Quỹ còn lại: "+money(fundTotals().left));
+  }
+  else if(action==="del-tx"){
+    state.transactions=state.transactions.filter(function(t){return t.id!==id});
+    save(); render(); toast("Đã xóa khoản này khỏi sổ");
+  }
+  else if(action==="borrow-asset"){borrowModal(id)}
+  else if(action==="return-asset"){
+    var a=state.assets.filter(function(x){return x.id===id})[0];
+    a.borrower=""; a.borrowDate=""; save(); render(); toast("Đã ghi trả "+a.name);
+  }
+  else if(action==="export-households"){exportHouseholds(false)}
+  else if(action==="export-policy"){exportHouseholds(true)}
+  else if(action==="export-people"){exportPeople()}
+  else if(action==="export-fund"){exportFund()}
+  else if(action==="print-preview"){
+    document.body.classList.add("printing"); window.scrollTo({top:0});
+    toast("Bản in sẵn sàng — dùng lệnh In của trình duyệt để lưu PDF");
+  }
+  else if(action==="exit-print"){document.body.classList.remove("printing");render()}
+  else if(action==="close-modal"){closeModal()}
+  else if(action==="overlay"){if(e.target===el)closeModal()}
+  else if(action==="reset"){
+    openModal('<h2>Khôi phục dữ liệu mẫu?</h2>'+
+      '<p class="muted" style="margin:10px 0">Mọi thay đổi bác đã nhập trong bản demo sẽ bị xóa, '+
+      'trở về đúng 300 hộ / 1.000 nhân khẩu giả lập ban đầu.</p>'+
+      '<div class="row"><button class="btn red grow" data-action="reset-yes">Khôi phục</button>'+
+      '<button class="btn ghost grow" data-action="close-modal">Giữ nguyên</button></div>');
+  }
+  else if(action==="reset-yes"){
+    state=seedState(); save(); ui.invites=[]; ui.inviteSel={};
+    closeModal(); render(); toast("Đã khôi phục dữ liệu mẫu: 300 hộ, 1.000 nhân khẩu");
+  }
+});
+
+render();
+</script>
+</body>
+</html>
